@@ -46,6 +46,8 @@
       #:configure-flags
       #~(list (string-append "--with-tcl=" #$tcl "/lib")
               (string-append "--with-tclinclude=" #$tcl "/include")
+              ;; Or TEA installs into Tcl's own lib directory.
+              (string-append "--exec-prefix=" #$output)
               "--enable-stubs")))
     (inputs (list curl tcl))
     (home-page "https://github.com/flightaware/tclcurl-fa")
