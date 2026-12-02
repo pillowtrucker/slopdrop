@@ -128,7 +128,10 @@ package = \"tcl\" \\}")
                 `("PATH" ":" prefix
                   (,(string-append #$git "/bin")
                    ,(string-append #$openssh "/bin")))))))))
-    (native-inputs (list clang pkg-config))
+    ;; libclang 21, as in the Nix flake: with goonix's default clang (22),
+    ;; bindgen 0.64 (the one clib uses for the tcl crate) makes Tcl_Obj an
+    ;; opaque type, and the tcl crate does not compile (E0609).
+    (native-inputs (list clang-21 pkg-config))
     (inputs (cons* openssl zlib tcl
                    (cargo-inputs 'slopdrop #:module '(slopdrop crates))))
     (home-page "https://github.com/pillowtrucker/slopdrop")
